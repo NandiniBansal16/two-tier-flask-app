@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, redirect, url_for, jsonify
+from flask import Flask, render_template, request, jsonify
 from flask_mysqldb import MySQL
 
 app = Flask(__name__)
@@ -33,16 +33,29 @@ def hello():
     cur.close()
     return render_template('index.html', messages=messages)
 
+@app.route('/health')
+def health():
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute('SELECT 1')
+        cur.close()
+        return jsonify({'status': 'healthy'}), 200
+    except Exception:
+        return jsonify({'status': 'unhealthy'}), 503
+
 @app.route('/submit', methods=['POST'])
 def submit():
-    new_message = request.form.get('new_message')
+    new_message = (request.form.get('new_message') or '').strip()
+    if not new_message:
+        return jsonify({'error': 'Message cannot be empty'}), 400
     cur = mysql.connection.cursor()
     cur.execute('INSERT INTO messages (message) VALUES (%s)', [new_message])
     mysql.connection.commit()
     cur.close()
-    return jsonify({'message': new_message})
+    return jsonify({'message': new_message}), 201
 
 if __name__ == '__main__':
     init_db()
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(host='0.0.0.0', port=5000, debug=debug_mode)
 
