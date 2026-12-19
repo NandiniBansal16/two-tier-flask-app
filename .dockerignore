@@ -1,0 +1,32 @@
+# Git & metadata
+.git
+.gitignore
+README.md
+Jenkinsfile
+Makefile
+dummy.txt
+
+# Kubernetes / cloud manifests
+k8s/
+eks-manifests/
+
+# Local data & environment
+mysql-data/
+.env
+.env.*
+docker-compose.yml
+message.sql
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# IDEs & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

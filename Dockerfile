@@ -6,19 +6,19 @@ WORKDIR /app
 
 # install required packages for system
 RUN apt-get update \
-    && apt-get upgrade -y \
-    && apt-get install -y gcc default-libmysqlclient-dev pkg-config \
+    && apt-get install -y --no-install-recommends gcc default-libmysqlclient-dev pkg-config curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy the requirements file into the container
 COPY requirements.txt .
 
 # Install app dependencies
-RUN pip install mysqlclient
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir mysqlclient -r requirements.txt
 
 # Copy the rest of the application code
 COPY . .
+
+EXPOSE 5000
 
 # Specify the command to run your application
 CMD ["python", "app.py"]
