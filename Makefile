@@ -2,10 +2,10 @@
 OS := $(shell uname)
 
 # Define Docker compose command
-DOCKER_COMPOSE := docker-compose
+DOCKER_COMPOSE := docker compose
 
 # Define Docker compose service name
-SERVICE_NAME := web
+SERVICE_NAME := flask-app
 
 # Build target
 build:
@@ -41,8 +41,11 @@ endif
 stop:
 	$(DOCKER_COMPOSE) down
 
+# Logs target
+logs:
+	$(DOCKER_COMPOSE) logs -f $(SERVICE_NAME)
+
 # Clean target
 clean: stop
 	$(DOCKER_COMPOSE) rm -f
-	docker system prune -f
 
