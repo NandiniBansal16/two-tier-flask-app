@@ -166,7 +166,7 @@
                     data: { new_message: message },
                     success: function(response) {
                         if (response && response.message) {
-                            $(".messages").append("<p>" + response.message + "</p>");
+                            $(".messages").append($("<p>").text(response.message));
                             messageInput.val("");
                         } else {
                             console.error("Unexpected response format:", response);
