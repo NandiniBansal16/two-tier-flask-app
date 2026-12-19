@@ -30,6 +30,48 @@ Both containers are connected using a custom bridge network called `two-tier`.
 
 ---
 
+## Project Structure
+
+```text
+two-tier-flask-app/
+├── app.py               # Flask application & MySQL integration
+├── templates/index.html # Frontend UI
+├── requirements.txt     # Python dependencies
+├── message.sql          # Initial MySQL table schema
+├── Dockerfile           # Container image definition
+├── docker-compose.yml   # Multi-container orchestration
+├── Makefile             # Helper commands for Compose
+├── Jenkinsfile          # CI/CD pipeline definition
+├── k8s/                 # Kubernetes manifests
+└── eks-manifests/       # AWS EKS manifests
+```
+
+---
+
+## Quick Start (Docker Compose)
+
+1. Copy the example environment file and adjust credentials if needed:
+
+```bash
+cp .env.example .env
+```
+
+2. Build and start both services:
+
+```bash
+docker compose up -d --build
+```
+
+3. Visit `http://localhost:5000` (or check `http://localhost:5000/health` once the healthcheck PR is merged).
+
+4. Stop the stack:
+
+```bash
+docker compose down
+```
+
+---
+
 ## Docker Networking
 
 A custom bridge network was created:
@@ -127,11 +169,10 @@ two-tier-flask-app
 
 ##  Future Improvements
 
-- Add Docker Compose
-- Add volume for MySQL persistence
-- Use non-root MySQL user
-- Add health checks
-- Deploy on cloud (AWS / EC2)
+- Add automated unit and integration tests in CI
+- Add reverse proxy (Nginx) with TLS
+- Pin MySQL image version consistently across all manifests
+- Deploy on cloud (AWS EKS / EC2)
 
 ---
 
